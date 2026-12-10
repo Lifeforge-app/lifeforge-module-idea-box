@@ -200,8 +200,8 @@ export const getOgData = forge
       ogSiteName: result?.ogSiteName,
       ogImage: result?.ogImage?.map(image => ({
         url: image.url,
-        width: image.width,
-        height: image.height,
+        width: image.width === undefined ? undefined : Number(image.width),
+        height: image.height === undefined ? undefined : Number(image.height),
         type: image.type
       })),
       requestUrl: data.link
