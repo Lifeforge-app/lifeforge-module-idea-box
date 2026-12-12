@@ -83,10 +83,10 @@ function ModifyIdeaModal({
     ).mutationOptions({
       onSuccess: () => {
         queryClient.invalidateQueries({
-          queryKey: ['ideaBox', 'ideas']
+          queryKey: forgeAPI.ideas.key
         })
         queryClient.invalidateQueries({
-          queryKey: ['ideaBox', 'misc', 'search']
+          queryKey: forgeAPI.misc.search.key
         })
       },
       onError: error => {

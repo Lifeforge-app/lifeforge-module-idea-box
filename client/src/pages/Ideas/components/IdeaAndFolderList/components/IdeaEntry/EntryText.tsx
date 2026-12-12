@@ -35,7 +35,13 @@ function EntryText({ entry }: { entry: IdeaBoxIdea }) {
           </Text>
         </Box>
       ) : (
-        <Prose style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>
+        <Prose
+          style={{
+            userSelect: 'text',
+            whiteSpace: 'pre-wrap',
+            wordBreak: 'break-all'
+          }}
+        >
           <Markdown>{entry.content}</Markdown>
         </Prose>
       )}

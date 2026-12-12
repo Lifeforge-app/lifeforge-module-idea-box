@@ -49,7 +49,7 @@ function ModifyContainerModal({
     ).mutationOptions({
       onSuccess: () => {
         queryClient.invalidateQueries({
-          queryKey: ['ideaBox', 'containers']
+          queryKey: forgeAPI.containers.key
         })
       },
       onError: () => {

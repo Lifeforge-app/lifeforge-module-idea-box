@@ -42,7 +42,7 @@ function ModifyTagModal({
       : forgeAPI.tags.update.input({ id: initialData?.id || '' })
     ).mutationOptions({
       onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ['ideaBox', 'tags'] })
+        queryClient.invalidateQueries({ queryKey: forgeAPI.tags.key })
       },
       onError: error => {
         toast.error(`Failed to ${type} tag: ${error.message}`)

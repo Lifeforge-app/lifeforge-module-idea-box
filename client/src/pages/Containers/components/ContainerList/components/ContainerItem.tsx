@@ -37,7 +37,7 @@ function ContainerItem({ container }: { container: IdeaBoxContainer }) {
       .mutationOptions({
         onSuccess: () => {
           queryClient.invalidateQueries({
-            queryKey: ['ideaBox', 'containers']
+            queryKey: forgeAPI.containers.key
           })
         },
         onError: () => {
@@ -54,7 +54,7 @@ function ContainerItem({ container }: { container: IdeaBoxContainer }) {
       .mutationOptions({
         onSuccess: () => {
           queryClient.invalidateQueries({
-            queryKey: ['ideaBox', 'containers']
+            queryKey: forgeAPI.containers.key
           })
         },
         onError: () => {
@@ -71,7 +71,7 @@ function ContainerItem({ container }: { container: IdeaBoxContainer }) {
       .mutationOptions({
         onSuccess: () => {
           queryClient.invalidateQueries({
-            queryKey: ['ideaBox', 'containers']
+            queryKey: forgeAPI.containers.key
           })
         },
         onError: () => {

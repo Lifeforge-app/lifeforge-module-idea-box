@@ -48,7 +48,7 @@ function ModifyFolderModal({
     ).mutationOptions({
       onSuccess: () => {
         queryClient.invalidateQueries({
-          queryKey: ['ideaBox', 'folders']
+          queryKey: forgeAPI.folders.key
         })
       },
       onError: error => {

@@ -88,15 +88,15 @@ function FolderItem({ folder }: { folder: IdeaBoxFolder }) {
         })
 
       queryClient.invalidateQueries({
-        queryKey: ['ideaBox', 'ideas']
+        queryKey: forgeAPI.ideas.key
       })
 
       queryClient.invalidateQueries({
-        queryKey: ['ideaBox', 'folders']
+        queryKey: forgeAPI.folders.key
       })
 
       queryClient.invalidateQueries({
-        queryKey: ['ideaBox', 'misc', 'search']
+        queryKey: forgeAPI.misc.search.key
       })
     } catch {
       toast.error('Failed to move item')

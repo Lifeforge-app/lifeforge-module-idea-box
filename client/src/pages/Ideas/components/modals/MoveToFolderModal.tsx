@@ -1,15 +1,21 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import clsx from 'clsx'
 import { useCallback, useState } from 'react'
 import { useParams } from 'react-router'
 
 import { useModuleTranslation } from '@lifeforge/localization'
 import {
+  Box,
   Button,
+  Card,
+  Flex,
   GoBackButton,
   Icon,
   ModalHeader,
+  Ring,
+  Stack,
+  Text,
   WithQuery,
+  surface,
   toast
 } from '@lifeforge/ui'
 
@@ -68,10 +74,10 @@ function MoveToFolderModal({
       .mutationOptions({
         onSuccess: () => {
           queryClient.invalidateQueries({
-            queryKey: ['ideaBox', 'ideas']
+            queryKey: forgeAPI.ideas.key
           })
           queryClient.invalidateQueries({
-            queryKey: ['ideaBox', 'misc', 'search']
+            queryKey: forgeAPI.misc.search.key
           })
           toast.success('Idea moved successfully')
           onClose()
@@ -115,30 +121,37 @@ function MoveToFolderModal({
   )
 
   return (
-    <div className="min-w-[50vw]">
+    <Stack gap="none" minWidth="50vw">
       <ModalHeader
         icon="tabler:folder-symlink"
         title="Move to folder"
         onClose={onClose}
       />
       {modalPath && <GoBackButton onClick={handleParentClick} />}
-      <div className="mt-4 mb-6 flex flex-wrap items-center gap-2">
-        <button
-          className="flex items-center gap-2"
+      <Flex align="center" gap="sm" mb="lg" mt="md" wrap="wrap">
+        <Button
+          gap="sm"
+          p="none"
+          variant="plain"
           onClick={() => setModalPath('')}
         >
-          <div className="flex items-center gap-2">
-            <div className="dark:bg-bg-700 dark:text-bg-300 bg-bg-200 text-bg-400 shrink-0 rounded-sm p-1.5">
-              <Icon icon="tabler:folder-root" />
-            </div>
-            <span className={clsx(!modalPath && 'font-semibold')}>Root</span>
-          </div>
-        </button>
-        <Icon className="text-bg-500 size-4" icon="tabler:chevron-right" />
+          <Box bg={{ base: 'bg-200', dark: 'bg-700' }} p="xs" r="sm">
+            <Icon
+              color={{ base: 'bg-400', dark: 'bg-300' }}
+              icon="tabler:folder-root"
+            />
+          </Box>
+          <Text tracking="normal" weight={!modalPath ? 'semibold' : 'normal'}>
+            Root
+          </Text>
+        </Button>
+        <Icon color="muted" icon="tabler:chevron-right" />
         {pathQuery.data?.route?.map((folder, index) => (
-          <button
+          <Button
             key={index}
-            className="flex items-center gap-2"
+            gap="sm"
+            p="none"
+            variant="plain"
             onClick={() =>
               setModalPath(
                 modalPath
@@ -148,89 +161,120 @@ function MoveToFolderModal({
               )
             }
           >
-            <div className="flex items-center gap-2">
-              <div
-                className="shrink-0 rounded-sm p-1.5"
+            <Flex align="center" gap="sm">
+              <Box
+                flexShrink="0"
+                p="xs"
+                r="sm"
                 style={{
                   backgroundColor: folder.color + '20',
                   color: folder.color
                 }}
               >
-                <Icon icon={folder.icon} style={{ color: folder.color }} />
-              </div>
-              <span
-                className={clsx(
-                  index === pathQuery.data!.route!.length - 1 && 'font-semibold'
-                )}
+                <Icon icon={folder.icon} />
+              </Box>
+              <Text
+                tracking="normal"
+                weight={
+                  index === pathQuery.data!.route!.length - 1
+                    ? 'semibold'
+                    : 'normal'
+                }
               >
                 {folder.name}
-              </span>
-            </div>
-            <Icon className="text-bg-500 size-4" icon="tabler:chevron-right" />
-          </button>
+              </Text>
+            </Flex>
+            <Icon color="muted" icon="tabler:chevron-right" />
+          </Button>
         ))}
-      </div>
+      </Flex>
       <WithQuery query={foldersQuery}>
-        {data => (
-          <div className="space-y-3">
-            {data.length ? (
-              data.map(folder => (
-                <div
-                  key={folder.id}
-                  className={clsx(
-                    'component-bg-lighter-with-hover bg-bg-200/30 flex-between w-full cursor-pointer gap-4 rounded-lg p-2 px-4',
-                    selectedFolderId === folder.id &&
-                      'ring-custom-500 dark:ring-offset-bg-900 ring-offset-bg-50 ring-2 ring-offset-2'
-                  )}
-                  onClick={() => setSelectedFolderId(folder.id)}
-                >
-                  <div className="flex w-full min-w-0 items-center gap-3">
-                    <div
-                      className="shrink-0 rounded-sm p-3"
-                      style={{
-                        backgroundColor: folder.color + '20',
-                        color: folder.color
-                      }}
-                    >
-                      <Icon
-                        className="size-5"
-                        icon={folder.icon}
-                        style={{ color: folder.color }}
-                      />
-                    </div>
-                    <div className="flex w-full min-w-0 items-start">
-                      <p className="min-w-0 truncate">{folder.name}</p>
-                      {isCurrentFolder(folder.id) && (
-                        <span className="text-bg-500 mt-1 ml-2 block text-sm">
-                          (current)
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <Button
-                    variant="plain"
-                    onClick={() => handleFolderClick(folder)}
+        {data =>
+          data.length ? (
+            <Stack gap="sm">
+              {data.map(folder => {
+                const selected = selectedFolderId === folder.id
+
+                return (
+                  <Ring
+                    key={folder.id}
+                    r="md"
+                    ringColor={selected ? 'primary' : undefined}
+                    ringOffsetWidth={selected ? '2px' : '0'}
+                    ringWidth={selected ? '2px' : '0'}
                   >
-                    <Icon icon="tabler:chevron-right" />
-                  </Button>
-                </div>
-              ))
-            ) : (
-              <p className="text-bg-500 my-4 text-center">
-                {t('empty.folder.title')}
-              </p>
-            )}
-          </div>
-        )}
+                    <Card
+                      isInteractive
+                      align="center"
+                      bg={surface.lightInteractive}
+                      direction="row"
+                      gap="md"
+                      justify="between"
+                      p="sm"
+                      px="md"
+                      r="md"
+                      shadow={false}
+                      width="100%"
+                      onClick={() => setSelectedFolderId(folder.id)}
+                    >
+                      <Flex align="center" flex="1" gap="sm" minWidth="0">
+                        <Box
+                          flexShrink="0"
+                          p="sm"
+                          r="sm"
+                          style={{
+                            backgroundColor: folder.color + '20',
+                            color: folder.color
+                          }}
+                        >
+                          <Icon icon={folder.icon} />
+                        </Box>
+                        <Flex align="start" flex="1" minWidth="0">
+                          <Box asChild flex="1" minWidth="0">
+                            <Text truncate as="p">
+                              {folder.name}
+                            </Text>
+                          </Box>
+                          {isCurrentFolder(folder.id) && (
+                            <Text
+                              color="muted"
+                              display="block"
+                              ml="sm"
+                              mt="xs"
+                              size="sm"
+                            >
+                              (current)
+                            </Text>
+                          )}
+                        </Flex>
+                      </Flex>
+                      <Button
+                        variant="plain"
+                        onClick={() => handleFolderClick(folder)}
+                      >
+                        <Icon icon="tabler:chevron-right" />
+                      </Button>
+                    </Card>
+                  </Ring>
+                )
+              })}
+            </Stack>
+          ) : (
+            <Text align="center" as="p" color="muted" my="md">
+              {t('empty.folder.title')}
+            </Text>
+          )
+        }
       </WithQuery>
       <Button
-        className="mt-6 w-full"
         disabled={moveToFolderMutation.isPending || !selectedFolderId}
+        mt="lg"
+        width="100%"
         onClick={() => handleMoveToFolder(selectedFolderId!)}
       >
         confirm
       </Button>
-    </div>
+    </Stack>
   )
 }
 
