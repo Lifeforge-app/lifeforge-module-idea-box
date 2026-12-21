@@ -15,11 +15,12 @@ function EntryImage({ entry }: { entry: IdeaBoxIdea }) {
     <IdeaWrapper entry={entry}>
       <ZoomableImage
         shadow
-        alt=""
-        fallback={null}
         r="lg"
-        src={forgeAPI.getMedia({ key: entry.image })}
-        zoomMargin={40}
+        imageProps={{
+          alt: '',
+          fallbackIcon: null,
+          src: forgeAPI.getMedia({ key: entry.image })
+        }}
         zoomProps={{ ZoomContent: CustomZoomContent }}
       />
     </IdeaWrapper>
