@@ -130,7 +130,7 @@ function ContainerItem({ container }: { container: IdeaBoxContainer }) {
         alt=""
         aspectRatio="16 / 9"
         bg={{ base: 'bg-200', dark: 'bg-800' }}
-        fallback="tabler:bulb"
+        fallbackIcon="tabler:bulb"
         fit="cover"
         overflow="hidden"
         rtl="lg"

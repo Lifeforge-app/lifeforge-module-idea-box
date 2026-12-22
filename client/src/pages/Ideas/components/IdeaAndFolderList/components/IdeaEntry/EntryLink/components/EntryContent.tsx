@@ -37,7 +37,7 @@ function EntryContent({ entry }: { entry: IdeaBoxIdea }) {
       {OGQuery.data.ogImage !== undefined && (
         <Image
           alt=""
-          fallback={null}
+          fallbackIcon={null}
           fit="contain"
           r="md"
           src={(() => {
