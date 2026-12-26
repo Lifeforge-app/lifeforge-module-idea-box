@@ -118,7 +118,7 @@ function Header() {
                             }}
                           >
                             <Link
-                              to={`/idea-box/${id}/${path
+                              to={`/idea_box/${id}/${path
                                 ?.split('/')
                                 .slice(0, index + 1)
                                 .join('/')

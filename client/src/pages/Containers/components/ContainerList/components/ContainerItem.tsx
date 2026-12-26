@@ -192,7 +192,7 @@ function ContainerItem({ container }: { container: IdeaBoxContainer }) {
           </Flex>
         </Flex>
         <Box asChild inset="0" position="absolute" style={{ cursor: 'pointer' }}>
-          <Link to={`/idea-box/${container.id}`} />
+          <Link to={`/idea_box/${container.id}`} />
         </Box>
       </Flex>
       <ContextMenu

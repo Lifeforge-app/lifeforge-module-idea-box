@@ -172,7 +172,7 @@ export default function IdeaBoxProvider({
 
     if (!pathValidQuery.isLoading && !pathValidQuery.data) {
       toast.error('Invalid ID')
-      navigate('/idea-box')
+      navigate('/idea_box')
     }
   }, [id, pathValidQuery.isLoading, pathValidQuery.data])
 

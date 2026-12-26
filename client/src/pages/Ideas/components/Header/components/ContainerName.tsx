@@ -27,7 +27,7 @@ function ContainerName({
 
   return (
     <Flex asChild align="center" gap="lg">
-      <Link to={`/idea-box/${id}`} onClick={handleNavigateToRoot}>
+      <Link to={`/idea_box/${id}`} onClick={handleNavigateToRoot}>
         <Box
           p="md"
           r="lg"
