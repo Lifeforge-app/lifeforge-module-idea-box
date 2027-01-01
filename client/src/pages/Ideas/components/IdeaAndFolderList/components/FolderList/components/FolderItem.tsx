@@ -136,7 +136,7 @@ function FolderItem({ folder }: { folder: IdeaBoxFolder }) {
         to={`/idea_box/${id}/${path}/${folder.id}`.replace('//', '/')}
       >
         <Flex align="center" flex="1" minWidth="0" mr="sm">
-          <Icon icon={folder.icon} mr="sm" size="1.25rem" />
+          <Icon icon={folder.icon} mr="sm" />
           <Box asChild flex="1" minWidth="0">
             <Text truncate>{folder.name}</Text>
           </Box>

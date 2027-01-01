@@ -81,11 +81,7 @@ function Header() {
                 if (!pathDetails) {
                   return (
                     <>
-                      <Icon
-                        color="muted"
-                        icon="svg-spinners:ring-resize"
-                        size="1.25rem"
-                      />
+                      <Icon color="muted" icon="svg-spinners:ring-resize" />
                       Loading...
                     </>
                   )
@@ -99,11 +95,7 @@ function Header() {
                         name={pathDetails.container.name}
                       />
                       {pathDetails.route.length > 0 && (
-                        <Icon
-                          color="gray-500"
-                          icon="tabler:chevron-right"
-                          size="1.25rem"
-                        />
+                        <Icon color="gray-500" icon="tabler:chevron-right" />
                       )}
                       {pathDetails.route.map((folder, index) => (
                         <>
@@ -138,7 +130,7 @@ function Header() {
                               >
                                 <Icon
                                   icon={folder.icon}
-                                  size="1.25rem"
+
                                   style={{ color: folder.color }}
                                 />
                                 <Text
@@ -154,7 +146,6 @@ function Header() {
                             <Icon
                               color="gray-500"
                               icon="tabler:chevron-right"
-                              size="1.25rem"
                             />
                           )}
                         </>

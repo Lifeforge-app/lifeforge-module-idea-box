@@ -146,7 +146,7 @@ function FAB() {
                 type="button"
                 onClick={handleEntryCreation(name)}
               >
-                <Icon color="bg-800" icon={icon} size="1.25rem" />
+                <Icon color="bg-800" icon={icon} />
               </Flex>
             </Flex>
           ))}

@@ -114,11 +114,17 @@ function ContainerItem({ container }: { container: IdeaBoxContainer }) {
       onMouseLeave={() => setHovered(false)}
     >
       {container.pinned && (
-        <Box asChild left="-0.5rem" position="absolute" top="-0.5rem" zIndex="50">
+        <Box
+          asChild
+          left="-0.5rem"
+          position="absolute"
+          top="-0.5rem"
+          zIndex="50"
+        >
           <Icon
             color="red-500"
             icon="tabler:pin"
-            size="1.25rem"
+
             style={{
               filter: 'drop-shadow(0 4px 3px rgb(0 0 0 / 0.07))',
               transform: 'rotate(-90deg)'
@@ -173,25 +179,28 @@ function ContainerItem({ container }: { container: IdeaBoxContainer }) {
           <Text align="center" size="2xl" weight="medium">
             {container.name}
           </Text>
-          {container.hidden && (
-            <Icon color="muted" icon="tabler:eye-off" size="1.25rem" />
-          )}
+          {container.hidden && <Icon color="muted" icon="tabler:eye-off" />}
         </Flex>
         <Flex align="center" gap="sm" style={{ marginTop: 'auto' }}>
           <Flex align="center" gap="sm">
-            <Icon color="muted" icon="tabler:article" size="1.25rem" />
+            <Icon color="muted" icon="tabler:article" />
             <Text color="muted">{container.text_count}</Text>
           </Flex>
           <Flex align="center" gap="sm">
-            <Icon color="muted" icon="tabler:link" size="1.25rem" />
+            <Icon color="muted" icon="tabler:link" />
             <Text color="muted">{container.link_count}</Text>
           </Flex>
           <Flex align="center" gap="sm">
-            <Icon color="muted" icon="tabler:photo" size="1.25rem" />
+            <Icon color="muted" icon="tabler:photo" />
             <Text color="muted">{container.image_count}</Text>
           </Flex>
         </Flex>
-        <Box asChild inset="0" position="absolute" style={{ cursor: 'pointer' }}>
+        <Box
+          asChild
+          inset="0"
+          position="absolute"
+          style={{ cursor: 'pointer' }}
+        >
           <Link to={`/idea_box/${container.id}`} />
         </Box>
       </Flex>

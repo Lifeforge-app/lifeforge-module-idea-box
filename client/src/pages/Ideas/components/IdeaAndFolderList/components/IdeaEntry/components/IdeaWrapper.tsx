@@ -59,11 +59,17 @@ function IdeaWrapper({
       onClick={onClick}
     >
       {entry.pinned && (
-        <Box asChild left="-0.5rem" position="absolute" top="-0.5rem" zIndex="50">
+        <Box
+          asChild
+          left="-0.5rem"
+          position="absolute"
+          top="-0.5rem"
+          zIndex="50"
+        >
           <Icon
             color="red-500"
             icon="tabler:pin"
-            size="1.25rem"
+
             style={{
               filter: 'drop-shadow(0 4px 3px rgb(0 0 0 / 0.07))',
               transform: 'rotate(-90deg)'
@@ -83,7 +89,6 @@ function IdeaWrapper({
                   image: 'tabler:photo'
                 }[entry.type] || 'tabler:article'
               }
-              size="1.25rem"
             />
             <Text
               as="h3"
